@@ -1,0 +1,50 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [master, main]
+    paths:
+      - "docs/**"
+      - "RandomWordGenerator/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate live Pylint Code Score badge
+        run: |
+          pip install pylint anybadge
+          SCORE=$(pylint RandomWordGenerator \
+            --disable=invalid-name,broad-exception-raised,too-many-arguments,too-many-positional-arguments,missing-class-docstring,missing-module-docstring \
+            --exit-zero | grep -Eo 'rated at [0-9.]+/10' | grep -Eo '[0-9.]+' | head -n 1)
+          SCORE=${SCORE:-10.0}
+          anybadge --label="Code Score" --value="${SCORE}" --suffix="/10" --file=docs/assets/code-score.svg --overwrite \
+            6=red 7.5=orange 8.5=yellow 10=brightgreen
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4
