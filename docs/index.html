@@ -570,8 +570,12 @@
         <p>Opt in to digits with <code>include_digits=True</code> and supply your own <code>special_chars</code> pool.</p>
       </div>
       <div class="card">
-        <h3>Single or Batch Output</h3>
-        <p>Call <code>.generate()</code> for a single word or <code>.getList(num_of_words)</code> to generate a list in one shot.</p>
+        <h3>Single, Batch, or Stream</h3>
+        <p>Call <code>.generate()</code> for one word, <code>.getList(n)</code> for batches, or <code>.stream()</code> for <code>O(1)</code>-memory streaming.</p>
+      </div>
+      <div class="card">
+        <h3>Built for Scale</h3>
+        <p>Generates <strong>~300K–400K words/sec</strong> (1M words in 3.35 s) with linear memory scaling — <a href="#benchmarks">see benchmarks</a>.</p>
       </div>
     </div>
   </section>
@@ -781,6 +785,12 @@
           <td><code>list[str]</code></td>
           <td>Returns a list of <code>num_of_words</code> randomly generated words (or <code>None</code> if <code>&lt; 1</code>).</td>
         </tr>
+        <tr>
+          <td><code>.stream(num_of_words=None)</code></td>
+          <td><code>num_of_words: int | None = None</code></td>
+          <td><code>Iterator[str]</code></td>
+          <td>Lazily yields random words with <code>O(1)</code> memory (<code>None</code> for an infinite stream).</td>
+        </tr>
       </tbody>
     </table>
 
@@ -877,14 +887,21 @@ print(rw.getList(num_of_words=5))
 
     <h3>Streaming at Scale (O(1) Memory)</h3>
     <p>
-      For multi-million-word datasets where holding a full list in memory isn't needed, stream words lazily with a generator:
+      For multi-million-word datasets where holding a full list in memory isn't needed, use <code>.stream()</code> to yield words lazily:
     </p>
     <div class="code-wrap">
       <button class="copy-btn">Copy</button>
       <pre><code>from RandomWordGenerator import RandomWord
 
 rw = RandomWord(max_word_size=10, include_digits=True)
-word_stream = (rw.generate() for _ in range(10_000_000))</code></pre>
+
+# Finite stream of 10,000,000 words with O(1) memory
+for word in rw.stream(num_of_words=10_000_000):
+    ...
+
+# Or an infinite stream (num_of_words=None)
+gen = rw.stream()
+next_word = next(gen)</code></pre>
     </div>
   </section>
 

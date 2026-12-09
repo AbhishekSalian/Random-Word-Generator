@@ -105,3 +105,23 @@ class RandomWord:
             random_word_list.append(self.generate())
 
         return random_word_list
+
+    # Stream random words lazily with O(1) memory
+    def stream(self, num_of_words=None):
+        """Yield random words lazily with constant O(1) memory.
+
+        Args:
+            num_of_words (int, optional): Number of random words to yield.
+                                          If None, yields an infinite stream.
+                                          Defaults to None.
+
+        Yields:
+            str: Randomly generated words.
+
+        """
+        if num_of_words is None:
+            while True:
+                yield self.generate()
+        elif num_of_words >= 1:
+            for _ in range(num_of_words):
+                yield self.generate()

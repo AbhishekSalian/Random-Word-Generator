@@ -135,6 +135,29 @@ def test_getlist_zero_and_negative_return_none():
     assert rw.getList(num_of_words=-15) is None
 
 
+# --- Streaming ---
+
+def test_stream_finite_count():
+    rw = RandomWord(max_word_size=8, constant_word_size=True)
+    words = list(rw.stream(num_of_words=25))
+    assert len(words) == 25
+    assert all(len(w) == 8 for w in words)
+
+
+def test_stream_zero_and_negative_yield_empty():
+    rw = RandomWord(max_word_size=8)
+    assert list(rw.stream(num_of_words=0)) == []
+    assert list(rw.stream(num_of_words=-5)) == []
+
+
+def test_stream_infinite_with_slice():
+    rw = RandomWord(max_word_size=6, include_digits=True)
+    gen = rw.stream()
+    sample = [next(gen) for _ in range(20)]
+    assert len(sample) == 20
+    assert all(len(w) == 6 for w in sample)
+
+
 # --- Reproducibility ---
 
 def test_seeded_reproducibility():

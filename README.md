@@ -74,6 +74,7 @@ rw = RandomWord(
 | :--- | :--- | :--- | :--- |
 | `.generate()` | None | `str` | Returns a single randomly generated word. |
 | `.getList(num_of_words=5)` | `num_of_words: int = 5` | `list[str]` | Returns a list of `num_of_words` randomly generated words (or `None` if `< 1`). |
+| `.stream(num_of_words=None)` | `num_of_words: int \| None = None` | `Iterator[str]` | Lazily yields random words with `O(1)` memory (`None` for an infinite stream). |
 
 ## Usage Examples
 
@@ -170,13 +171,20 @@ print(rw.getList(num_of_words=5))
 
 ### Streaming at Scale (Constant Memory)
 
-For multi-million-word datasets where holding the full list in RAM is unnecessary, stream words lazily with a generator expression:
+For multi-million-word datasets where holding the full list in RAM is unnecessary, use `.stream()` to yield words lazily with `O(1)` memory:
 
 ```python
 from RandomWordGenerator import RandomWord
 
 rw = RandomWord(max_word_size=10, include_digits=True)
-word_stream = (rw.generate() for _ in range(10_000_000))
+
+# Finite stream of 10,000,000 words
+for word in rw.stream(num_of_words=10_000_000):
+    ...
+
+# Or an infinite stream (num_of_words=None)
+gen = rw.stream()
+next_word = next(gen)
 ```
 
 ## Running Tests
