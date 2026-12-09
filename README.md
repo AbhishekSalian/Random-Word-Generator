@@ -125,10 +125,24 @@ print(rw.getList(num_of_words=5))
 
 ## Applications
 
-- Injecting random noise into text datasets to test model robustness
-- Text data augmentation for NLP and NER pipelines
-- Generating random tokens or mock authorization codes
-- Prototyping automatic password suggestion systems
+### Machine Learning & NLP
+- **Text noise injection**: Inject random noise into text datasets to test model robustness.
+- **Text data augmentation**: Augment NLP and Named Entity Recognition (NER) training corpora with synthetic tokens.
+- **Tokenizer & OOV benchmarking**: Test how tokenizers (BPE, WordPiece, SentencePiece) handle unseen character sequences.
+- **Data anonymization / PII masking**: Replace sensitive tokens in logs with fixed-length random strings while preserving length structure.
+- **Adversarial & spam-filter testing**: Simulate gibberish or obfuscated payloads to evaluate text classifiers.
+
+### Testing & QA
+- **Fuzz testing & input validation**: Generate unexpected alphanumeric and special-character strings to test parsers, regexes, and APIs.
+- **Database seeding & load testing**: Populate dummy usernames, slugs, SKUs, or synthetic text columns at scale with `.getList()`.
+- **UI & layout stress testing**: Generate very short or very long unbroken strings to verify text wrapping, truncation, and overflow handling.
+
+### Developer & System Utilities
+- **Random tokens & mock codes**: Generate fixed-length random strings for test fixtures, sample IDs, or mock authorization codes.
+- **Password suggestion prototypes**: Combine letters, digits, and custom special characters to prototype password suggestion flows.
+- **Temporary filenames & mock CAPTCHAs**: Create random suffixes for scratch files or prototype challenge-response strings.
+
+> **Note:** `RandomWordGenerator` uses Python's `random` module and is intended for testing, prototyping, and ML/NLP workflows rather than cryptographic security (use Python's `secrets` module for production security tokens/passwords).
 
 ## Running Tests
 
