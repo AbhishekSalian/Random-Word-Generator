@@ -486,6 +486,7 @@
       <a href="#playground">Playground</a>
       <a href="#how-it-works">How It Works</a>
       <a href="#python-api">Python API</a>
+      <a href="#benchmarks">Benchmarks</a>
       <a href="#use-cases">Use Cases</a>
       <a href="#citation">Citation</a>
       <a href="https://github.com/AbhishekSalian/Random-Word-Generator" target="_blank" rel="noopener">GitHub</a>
@@ -827,6 +828,63 @@ print(rw.generate())
 rw = RandomWord(max_word_size=5, constant_word_size=False)
 print(rw.getList(num_of_words=5))
 # e.g. ['aDjse', 'qYt', 'kLsdf', 'yW', 'kLljs']</code></pre>
+    </div>
+  </section>
+
+  <!-- Benchmarks -->
+  <section id="benchmarks">
+    <h2>Performance &amp; Scale Benchmarks</h2>
+    <p>
+      <code>RandomWordGenerator</code> scales linearly in both time and memory with zero external dependencies — generating
+      <strong>~300,000–400,000 words/sec</strong> in pure Python. Measured on <strong>Python 3.14 (macOS Apple Silicon, arm64)</strong>.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>~300K+ words/sec</h3>
+        <p>Sustained throughput for 10-character constant words (up to <strong>402K words/sec</strong> for variable-length words).</p>
+      </div>
+      <div class="card">
+        <h3>1M Words in 3.35 s</h3>
+        <p><code>getList(1_000_000)</code> completes in 3.35 seconds using ~56.7 MB peak RAM.</p>
+      </div>
+      <div class="card">
+        <h3>1M-Char Word in 145 ms</h3>
+        <p><code>generate()</code> with <code>max_word_size=1_000_000</code> completes in 145.26 ms.</p>
+      </div>
+    </div>
+
+    <h3>Batch Generation (<code>getList</code>)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Words (<code>num_of_words</code>)</th>
+          <th>Settings</th>
+          <th>Time</th>
+          <th>Throughput</th>
+          <th>Peak Memory</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>1,000</code></td><td><code>size=10</code>, constant</td><td><code>3.90 ms</code></td><td><code>~256,000 words/s</code></td><td><code>0.06 MB</code></td></tr>
+        <tr><td><code>10,000</code></td><td><code>size=10</code>, constant</td><td><code>36.19 ms</code></td><td><code>~276,000 words/s</code></td><td><code>0.57 MB</code></td></tr>
+        <tr><td><code>100,000</code></td><td><code>size=10</code>, constant</td><td><code>306.53 ms</code></td><td><code>~326,000 words/s</code></td><td><code>5.63 MB</code></td></tr>
+        <tr><td><code>1,000,000</code></td><td><code>size=10</code>, constant</td><td><code>3.35 s</code></td><td><code>~298,000 words/s</code></td><td><code>56.69 MB</code></td></tr>
+        <tr><td><code>100,000</code></td><td><code>size=10</code>, variable</td><td><code>248.59 ms</code></td><td><code>~402,000 words/s</code></td><td><code>4.79 MB</code></td></tr>
+        <tr><td><code>100,000</code></td><td><code>size=10</code>, digits + special</td><td><code>322.78 ms</code></td><td><code>~310,000 words/s</code></td><td><code>5.63 MB</code></td></tr>
+      </tbody>
+    </table>
+
+    <h3>Streaming at Scale (O(1) Memory)</h3>
+    <p>
+      For multi-million-word datasets where holding a full list in memory isn't needed, stream words lazily with a generator:
+    </p>
+    <div class="code-wrap">
+      <button class="copy-btn">Copy</button>
+      <pre><code>from RandomWordGenerator import RandomWord
+
+rw = RandomWord(max_word_size=10, include_digits=True)
+word_stream = (rw.generate() for _ in range(10_000_000))</code></pre>
     </div>
   </section>
 

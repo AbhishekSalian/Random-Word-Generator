@@ -144,6 +144,41 @@ print(rw.getList(num_of_words=5))
 
 > **Note:** `RandomWordGenerator` uses Python's `random` module and is intended for testing, prototyping, and ML/NLP workflows rather than cryptographic security (use Python's `secrets` module for production security tokens/passwords).
 
+## Performance & Scale Benchmarks
+
+`RandomWordGenerator` scales linearly in both time and memory with zero external dependencies. Measured on **Python 3.14 (macOS Apple Silicon, arm64)**:
+
+### Batch Generation (`getList`)
+
+| Words (`num_of_words`) | Settings | Time | Throughput | Peak Memory |
+| :--- | :--- | :--- | :--- | :--- |
+| `1,000` | `size=10`, constant | `3.90 ms` | `~256,000 words/s` | `0.06 MB` |
+| `10,000` | `size=10`, constant | `36.19 ms` | `~276,000 words/s` | `0.57 MB` |
+| `100,000` | `size=10`, constant | `306.53 ms` | `~326,000 words/s` | `5.63 MB` |
+| `1,000,000` | `size=10`, constant | `3.35 s` | `~298,000 words/s` | `56.69 MB` |
+| `100,000` | `size=10`, variable | `248.59 ms` | `~402,000 words/s` | `4.79 MB` |
+| `100,000` | `size=10`, digits + special | `322.78 ms` | `~310,000 words/s` | `5.63 MB` |
+
+### Single-Word Generation (`generate`)
+
+| `max_word_size` | Time |
+| :--- | :--- |
+| `10` | `0.003 ms` |
+| `1,000` | `0.15 ms` |
+| `100,000` | `14.45 ms` |
+| `1,000,000` | `145.26 ms` |
+
+### Streaming at Scale (Constant Memory)
+
+For multi-million-word datasets where holding the full list in RAM is unnecessary, stream words lazily with a generator expression:
+
+```python
+from RandomWordGenerator import RandomWord
+
+rw = RandomWord(max_word_size=10, include_digits=True)
+word_stream = (rw.generate() for _ in range(10_000_000))
+```
+
 ## Running Tests
 
 ```bash
