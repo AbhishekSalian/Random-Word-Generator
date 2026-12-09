@@ -20,7 +20,7 @@ classifiers = [
 SHORT_DESC = "This is a random word generator module"
 
 setuptools.setup(
-    name="RandomWordGenerator",
+    name="Random-Word-Generator",
     version=RandomWordGenerator.__version__,
     author=RandomWordGenerator.__author__,
     author_email="abhishek.c.salian@gmail.com",
