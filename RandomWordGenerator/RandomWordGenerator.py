@@ -44,8 +44,8 @@ class RandomWord:
         self.max_word_size = max_word_size
         self.constant_word_size = constant_word_size
 
-        for l, u in zip(string.ascii_lowercase, string.ascii_uppercase):
-            self.alphabet_string += l + u
+        for lower_ch, upper_ch in zip(string.ascii_lowercase, string.ascii_uppercase):
+            self.alphabet_string += lower_ch + upper_ch
 
         if include_digits is True:
             self.alphabet_string += '0123456789'
