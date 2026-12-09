@@ -11,7 +11,7 @@
 [![made-with-python](https://img.shields.io/badge/Made%20with-Python-1f425f.svg)](https://www.python.org/)
 [![install](https://img.shields.io/badge/pip%20install-Random--Word--Generator-brightgreen)](https://pypi.org/project/Random-Word-Generator/)
 
-[![DOI](https://zenodo.org/badge/282638350.svg)](https://zenodo.org/badge/latestdoi/282638350)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25008671-blue)](https://doi.org/10.5281/zenodo.25008671)
 [![Downloads](https://pepy.tech/badge/random-word-generator)](https://pepy.tech/project/random-word-generator)
 [![Downloads](https://pepy.tech/badge/random-word-generator/month)](https://pepy.tech/project/random-word-generator)
 [![Downloads](https://pepy.tech/badge/random-word-generator/week)](https://pepy.tech/project/random-word-generator)
@@ -161,15 +161,15 @@ I will be happy to connect with you!
 ## Citation
 
 ```bibtex
-@software{abhishek_c_salian_2020_4384164,
-  author       = {Abhishek C. Salian},
-  title        = {AbhishekSalian/Random-Word-Generator v1.0.0},
+@software{abhishek_c_v_salian_2026_25008671,
+  author       = {Abhishek C.V. Salian},
+  title        = {AbhishekSalian/Random-Word-Generator: v1.4.0},
   month        = dec,
-  year         = 2020,
+  year         = 2026,
   publisher    = {Zenodo},
-  version      = {v1.0.0},
-  doi          = {10.5281/zenodo.4384164},
-  url          = {https://doi.org/10.5281/zenodo.4384164}
+  version      = {v1.4.0},
+  doi          = {10.5281/zenodo.25008671},
+  url          = {https://doi.org/10.5281/zenodo.25008671},
 }
 ```
 
