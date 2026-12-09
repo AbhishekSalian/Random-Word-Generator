@@ -833,24 +833,52 @@ print(rw.getList(num_of_words=5))
   <!-- Use Cases -->
   <section id="use-cases">
     <h2>Applications &amp; Use Cases</h2>
+
+    <h3>Machine Learning &amp; NLP</h3>
     <div class="grid">
       <div class="card">
-        <h3>Text Noise Injection</h3>
-        <p>Add controllable random noise to text corpora to test model robustness against out-of-vocabulary tokens.</p>
+        <h3>Text Noise &amp; Augmentation</h3>
+        <p>Inject controllable random noise into text corpora to augment NLP / NER datasets and test model robustness.</p>
       </div>
       <div class="card">
-        <h3>Text Data Augmentation</h3>
-        <p>Augment NLP and Named Entity Recognition (NER) training datasets with synthetic random tokens.</p>
+        <h3>Tokenizer &amp; OOV Benchmarking</h3>
+        <p>Evaluate how BPE, WordPiece, or SentencePiece tokenizers split unseen character sequences.</p>
       </div>
       <div class="card">
-        <h3>Random Tokens &amp; Codes</h3>
-        <p>Generate fixed-length random strings for quick test fixtures, sample IDs, or mock authorization codes.</p>
+        <h3>Data Anonymization / PII Masking</h3>
+        <p>Replace sensitive tokens in text logs with fixed-length random strings while preserving token length structure.</p>
       </div>
       <div class="card">
-        <h3>Password Suggestions</h3>
-        <p>Combine letters, digits, and custom special characters to prototype automatic password suggestions.</p>
+        <h3>Adversarial &amp; Spam Testing</h3>
+        <p>Simulate gibberish or obfuscated payloads to stress-test text classifiers and spam filters.</p>
       </div>
     </div>
+
+    <h3>Testing, QA &amp; Developer Utilities</h3>
+    <div class="grid">
+      <div class="card">
+        <h3>Fuzz Testing &amp; Validation</h3>
+        <p>Generate unexpected alphanumeric and special-character inputs to test parsers, regexes, and APIs.</p>
+      </div>
+      <div class="card">
+        <h3>Database Seeding &amp; UI Stress</h3>
+        <p>Populate dummy usernames, slugs, or long unbroken strings at scale via <code>.getList()</code> to test layout wrapping.</p>
+      </div>
+      <div class="card">
+        <h3>Random Tokens &amp; Mock Codes</h3>
+        <p>Generate fixed-length random strings for test fixtures, temporary file suffixes, or mock CAPTCHAs.</p>
+      </div>
+      <div class="card">
+        <h3>Password Prototypes</h3>
+        <p>Combine letters, digits, and custom special characters to prototype password suggestion flows.</p>
+      </div>
+    </div>
+
+    <p style="margin-top: 1.25rem; font-size: 0.88rem;">
+      <strong>Note:</strong> <code>RandomWordGenerator</code> uses Python's <code>random</code> module and is intended for
+      testing, prototyping, and ML/NLP workflows rather than cryptographic security (use Python's <code>secrets</code> module
+      for production security tokens or passwords).
+    </p>
   </section>
 
   <!-- Citation -->
