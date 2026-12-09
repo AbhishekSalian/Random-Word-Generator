@@ -1,7 +1,7 @@
 # Random Word Generator
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-![PyPI](https://img.shields.io/pypi/v/Random-Word-Generator)
+[![PyPI](https://img.shields.io/pypi/v/Random-Word-Generator?label=PyPI&color=blue)](https://pypi.org/project/Random-Word-Generator/)
 [![CI](https://github.com/AbhishekSalian/Random-Word-Generator/actions/workflows/ci.yml/badge.svg)](https://github.com/AbhishekSalian/Random-Word-Generator/actions/workflows/ci.yml)
 [![Code Quality](https://github.com/AbhishekSalian/Random-Word-Generator/actions/workflows/code-quality.yml/badge.svg)](https://github.com/AbhishekSalian/Random-Word-Generator/actions/workflows/code-quality.yml)
 [![Code Score](https://abhisheksalian.github.io/Random-Word-Generator/assets/code-score.svg)](https://github.com/AbhishekSalian/Random-Word-Generator/actions/workflows/code-quality.yml)
