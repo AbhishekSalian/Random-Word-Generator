@@ -1,0 +1,5 @@
+# The import name `RandomWordGenerator` is public API (users write
+# `from RandomWordGenerator import RandomWord`), so the snake_case
+# module-name rule does not apply to this package.
+[lint]
+ignore = ["N999"]

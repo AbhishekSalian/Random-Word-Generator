@@ -1,18 +1,19 @@
 import random
 import string
-import pytest
-from RandomWordGenerator import RandomWord
 
+import pytest
+
+from RandomWordGenerator import RandomWord
 
 # --- Validation & edge cases ---
 
 def test_negative_max_word_size_raises():
-    with pytest.raises(Exception):
+    with pytest.raises(ValueError):
         RandomWord(max_word_size=-15, constant_word_size=True)
 
 
 def test_zero_max_word_size_raises():
-    with pytest.raises(Exception):
+    with pytest.raises(ValueError):
         RandomWord(max_word_size=0, constant_word_size=True)
 
 

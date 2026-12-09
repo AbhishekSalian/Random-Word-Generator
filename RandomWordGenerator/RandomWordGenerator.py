@@ -1,8 +1,8 @@
 """Random Word Generator main file
 """
-import string
 import random
 import re
+import string
 
 
 class RandomWord:
@@ -56,7 +56,7 @@ class RandomWord:
             self.alphabet_string += special_chars
 
         if self.max_word_size < 1:
-            raise Exception("ERROR!!! max_word_size argument must be >=1")
+            raise ValueError("ERROR!!! max_word_size argument must be >=1")
 
     # Generate method
     def generate(self):
