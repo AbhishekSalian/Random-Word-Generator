@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Random-Word-Generator — Random Word &amp; Text Noise Generator for Python</title>
+  <meta name="description" content="A lightweight, zero-dependency Python library to generate random words and synthetic text noise for NLP, text data augmentation, NER, tokens, and password suggestions." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --badge-bg: #eff6ff;
+      --badge-text: #1d4ed8;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand span {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+      align-items: center;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--accent); }
+
+    /* Layout */
+    main { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+    section { padding: 3rem 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 3.5rem 0 3rem;
+    }
+    .hero img.logo {
+      max-width: 380px;
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius);
+      margin-bottom: 1.25rem;
+    }
+    .hero p.lead {
+      max-width: 680px;
+      margin: 0 auto 1.5rem;
+      font-size: 1.12rem;
+      color: var(--muted);
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .metrics-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 1.6rem;
+    }
+    .metrics-strip img {
+      height: 22px;
+      vertical-align: middle;
+    }
+    .badge {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+    }
+    .install-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 0.7rem 1rem 0.7rem 1.25rem;
+      border-radius: var(--radius);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--bg);
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn.primary:hover { background: var(--accent-dark); color: #fff; }
+
+    /* Headings */
+    h2 {
+      font-size: 1.55rem;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+    h3 {
+      font-size: 1.12rem;
+      margin: 1.5rem 0 0.5rem;
+    }
+    p { margin-bottom: 0.9rem; color: var(--muted); }
+    p strong, li strong { color: var(--text); }
+
+    /* Cards grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .card {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+    }
+    .card h3 { margin-top: 0; font-size: 1rem; }
+    .card p { font-size: 0.92rem; margin-bottom: 0; }
+
+    /* Code blocks */
+    .code-wrap {
+      position: relative;
+      margin: 0.75rem 0 1.25rem;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 1rem 1.2rem;
+      border-radius: var(--radius);
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+    }
+    p code, td code, li code, label code {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.35rem;
+      border-radius: 5px;
+      color: var(--text);
+    }
+    .copy-btn {
+      position: absolute;
+      top: 0.55rem;
+      right: 0.55rem;
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .install-box .copy-btn { position: static; }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.25rem;
+      font-size: 0.93rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--bg-alt);
+      font-weight: 600;
+      color: var(--text);
+    }
+    td { color: var(--muted); }
+
+    /* Processing pipeline */
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 0.5rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .flow-step {
+      flex: 1 1 150px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.8rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.88rem;
+    }
+    .flow-step strong { color: var(--text); font-size: 0.92rem; }
+    .flow-step span { color: var(--muted); }
+    .flow-arrow {
+      align-self: center;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    @media (max-width: 640px) {
+      .flow-arrow { width: 100%; text-align: center; transform: rotate(90deg); }
+    }
+
+    /* Media & Diagrams */
+    .figure {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      text-align: center;
+      margin: 1.25rem 0;
+    }
+    .figure svg {
+      width: 100%;
+      max-width: 780px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .figure figcaption {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+    }
+
+    /* Interactive Playground */
+    .playground {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .pg-presets {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 1.15rem;
+    }
+    .pg-presets-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 0.2rem;
+    }
+    .preset-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.28rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .preset-btn:hover,
+    .preset-btn.active {
+      border-color: var(--accent);
+      background: var(--badge-bg);
+      color: var(--badge-text);
+    }
+    .pg-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .pg-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.88rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .pg-field input[type="number"],
+    .pg-field input[type="text"],
+    .pg-field input[type="range"] {
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .pg-field input[type="range"] { padding: 0.35rem 0; border: none; background: transparent; }
+    .pg-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .pg-checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+    }
+    .pg-pool-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+    }
+    .pool-chip {
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+    .pool-chip.letters { background: #dbeafe; color: #1e40af; }
+    .pool-chip.digits { background: #dcfce7; color: #166534; }
+    .pool-chip.special { background: #fef3c7; color: #92400e; }
+    .pg-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .pg-output {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      min-height: 2.5rem;
+      padding: 0.85rem;
+      background: var(--code-bg);
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .pg-token {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--code-text);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 0.28rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .pg-token:hover {
+      background: rgba(37, 99, 235, 0.35);
+      border-color: rgba(96, 165, 250, 0.6);
+    }
+    .pg-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+    .noise-preview {
+      padding: 0.9rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--text);
+    }
+    .noise-word {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 0.08rem 0.4rem;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      font-weight: 600;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-alt);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a class="brand" href="#">Random-Word-Generator <span>v1.4.0</span></a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#playground">Playground</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#python-api">Python API</a>
+      <a href="#use-cases">Use Cases</a>
+      <a href="#citation">Citation</a>
+      <a href="https://github.com/AbhishekSalian/Random-Word-Generator" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <img class="logo" src="assets/rwg.png" alt="Random-Word-Generator logo" />
+    <p class="lead">
+      A lightweight, zero-dependency Python library to generate random words and synthetic text noise
+      for text data augmentation, NER, random tokens, and password suggestions.
+    </p>
+    <div class="badges">
+      <span class="badge">Zero Dependencies</span>
+      <span class="badge">Python 3+</span>
+      <span class="badge">MIT License</span>
+      <span class="badge">PyPI Package</span>
+    </div>
+    <div class="metrics-strip">
+      <a href="https://pypi.org/project/Random-Word-Generator/" target="_blank" rel="noopener">
+        <img src="https://img.shields.io/pypi/v/Random-Word-Generator?color=2563eb&label=PyPI" alt="PyPI version" />
+      </a>
+      <a href="https://pepy.tech/project/random-word-generator" target="_blank" rel="noopener">
+        <img src="https://static.pepy.tech/badge/random-word-generator" alt="Total PyPI downloads" />
+      </a>
+      <a href="https://pepy.tech/project/random-word-generator" target="_blank" rel="noopener">
+        <img src="https://static.pepy.tech/badge/random-word-generator/month" alt="Monthly PyPI downloads" />
+      </a>
+      <a href="https://pepy.tech/project/random-word-generator" target="_blank" rel="noopener">
+        <img src="https://static.pepy.tech/badge/random-word-generator/week" alt="Weekly PyPI downloads" />
+      </a>
+      <a href="https://github.com/AbhishekSalian/Random-Word-Generator/actions/workflows/ci.yml" target="_blank" rel="noopener">
+        <img src="https://github.com/AbhishekSalian/Random-Word-Generator/actions/workflows/ci.yml/badge.svg" alt="CI status" />
+      </a>
+      <a href="https://github.com/AbhishekSalian/Random-Word-Generator/actions/workflows/code-quality.yml" target="_blank" rel="noopener">
+        <img src="https://github.com/AbhishekSalian/Random-Word-Generator/actions/workflows/code-quality.yml/badge.svg" alt="Code Quality" />
+      </a>
+      <a href="https://github.com/AbhishekSalian/Random-Word-Generator/actions/workflows/code-quality.yml" target="_blank" rel="noopener">
+        <img src="assets/code-score.svg" alt="Code Score" />
+      </a>
+      <a href="https://github.com/AbhishekSalian/Random-Word-Generator/stargazers" target="_blank" rel="noopener">
+        <img src="https://img.shields.io/github/stars/AbhishekSalian/Random-Word-Generator?style=flat&color=f59e0b" alt="GitHub stars" />
+      </a>
+      <a href="https://zenodo.org/badge/latestdoi/282638350" target="_blank" rel="noopener">
+        <img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.4384164-blue" alt="Zenodo DOI" />
+      </a>
+    </div>
+    <div>
+      <div class="install-box">
+        <span>pip install Random-Word-Generator</span>
+        <button class="copy-btn" data-copy="pip install Random-Word-Generator">Copy</button>
+      </div>
+    </div>
+    <div class="cta-row">
+      <a class="btn primary" href="#python-api">Get Started</a>
+      <a class="btn" href="https://pypi.org/project/Random-Word-Generator/" target="_blank" rel="noopener">View on PyPI</a>
+      <a class="btn" href="https://github.com/AbhishekSalian/Random-Word-Generator" target="_blank" rel="noopener">Source Code</a>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+    <h2>Why Random-Word-Generator?</h2>
+    <p>
+      Built to quickly inject controllable random words and synthetic noise into text pipelines without pulling in heavy external dependencies.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <h3>Zero External Dependencies</h3>
+        <p>Uses only the Python 3 standard library (<code>string</code>, <code>random</code>, and <code>re</code>) for instant installation anywhere.</p>
+      </div>
+      <div class="card">
+        <h3>Fixed or Variable Length</h3>
+        <p>Generate exact-length strings with <code>constant_word_size=True</code> or variable lengths from <code>1</code> to <code>max_word_size</code>.</p>
+      </div>
+      <div class="card">
+        <h3>Custom Character Sets</h3>
+        <p>Opt in to digits with <code>include_digits=True</code> and supply your own <code>special_chars</code> pool.</p>
+      </div>
+      <div class="card">
+        <h3>Single or Batch Output</h3>
+        <p>Call <code>.generate()</code> for a single word or <code>.getList(num_of_words)</code> to generate a list in one shot.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Playground -->
+  <section id="playground">
+    <h2>Interactive Playground</h2>
+    <p>
+      Try out the exact <code>RandomWord</code> character-sampling logic right in your browser, preview live Python code,
+      or test synthetic text noise injection for NLP augmentation.
+    </p>
+    <div class="playground">
+      <div class="pg-presets">
+        <span class="pg-presets-label">Presets:</span>
+        <button class="preset-btn active" type="button" data-preset="basic">Basic Words</button>
+        <button class="preset-btn" type="button" data-preset="variable">Variable Noise</button>
+        <button class="preset-btn" type="button" data-preset="tokens">Auth Tokens</button>
+        <button class="preset-btn" type="button" data-preset="passwords">Strong Passwords</button>
+      </div>
+      <div class="pg-controls">
+        <label class="pg-field">
+          <span><code>max_word_size</code></span>
+          <input id="pg-size" type="number" min="1" max="64" value="10" />
+        </label>
+        <label class="pg-field">
+          <span><code>num_of_words</code></span>
+          <input id="pg-count" type="number" min="1" max="30" value="5" />
+        </label>
+        <label class="pg-field">
+          <span><code>special_chars</code></span>
+          <input id="pg-special" type="text" value="@_!#$%^&amp;*()&lt;&gt;?/\|}{~:`" />
+        </label>
+      </div>
+      <div class="pg-checks">
+        <label><input id="pg-const" type="checkbox" checked /> <code>constant_word_size</code></label>
+        <label><input id="pg-digits" type="checkbox" /> <code>include_digits</code></label>
+        <label><input id="pg-inc-special" type="checkbox" /> <code>include_special_chars</code></label>
+      </div>
+      <div class="pg-pool-bar" id="pg-pool-bar"></div>
+      <div class="pg-actions">
+        <button class="btn primary" id="pg-run" type="button">Generate Words</button>
+        <button class="btn" id="pg-copy" type="button">Copy JSON List</button>
+      </div>
+      <div class="pg-output" id="pg-output" aria-live="polite"></div>
+      <p class="pg-hint">Tip: Click any generated word above to copy it individually.</p>
+
+      <h3>Equivalent Python Code</h3>
+      <div class="code-wrap">
+        <button class="copy-btn" id="pg-copy-py">Copy</button>
+        <pre><code id="pg-python-code"></code></pre>
+      </div>
+    </div>
+
+    <h3>Interactive Text Noise Injector (NLP Augmentation Demo)</h3>
+    <p>
+      See how <code>RandomWord</code> injects random noise tokens into a sentence using your current playground settings above.
+    </p>
+    <div class="playground">
+      <div class="pg-controls">
+        <label class="pg-field" style="grid-column: span 2;">
+          <span>Input sentence</span>
+          <input id="noise-input" type="text" value="The quick brown fox jumps over the lazy dog" />
+        </label>
+        <label class="pg-field">
+          <span>Noise tokens to inject: <strong id="noise-count-val">2</strong></span>
+          <input id="noise-count" type="range" min="1" max="6" value="2" />
+        </label>
+      </div>
+      <div class="pg-actions">
+        <button class="btn primary" id="noise-run" type="button">Inject Random Noise</button>
+      </div>
+      <div class="noise-preview" id="noise-preview" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works">
+    <h2>How It Works</h2>
+    <p>
+      When you instantiate <code>RandomWord</code>, it builds a character alphabet from ASCII lowercase and uppercase letters,
+      optionally appends digits and deduplicated special characters, and then samples characters uniformly when you call
+      <code>.generate()</code> or <code>.getList()</code>.
+    </p>
+
+    <h3>Generation Pipeline</h3>
+    <div class="flow">
+      <div class="flow-step"><strong>1. Base Alphabet</strong><span>Combines <code>a–z</code> and <code>A–Z</code> into the base character pool</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><strong>2. Add Digits</strong><span>If <code>include_digits=True</code>, appends <code>0–9</code></span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><strong>3. Special Chars</strong><span>If <code>include_special_chars=True</code>, strips alphanumerics, deduplicates, and appends</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><strong>4. Pick Length</strong><span>Uses <code>max_word_size</code> (constant) or a random length in <code>1..max_word_size</code></span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><strong>5. Sample</strong><span>Draws random characters from the alphabet to build each word</span></div>
+    </div>
+
+    <h3>Constant vs. Variable Word Size</h3>
+    <figure class="figure">
+      <svg viewBox="0 0 760 215" role="img" aria-label="Comparison of constant_word_size=True vs constant_word_size=False with max_word_size=8">
+        <!-- Left panel: Constant -->
+        <rect x="10" y="10" width="355" height="195" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+        <text x="28" y="38" font-size="14" font-weight="700" fill="#0f172a">constant_word_size = True</text>
+        <text x="28" y="56" font-size="12" fill="#475569">Every word has exact length max_word_size (8)</text>
+        <rect x="28" y="72" width="240" height="24" rx="5" fill="#2563eb" />
+        <text x="40" y="88" font-size="12" font-family="ui-monospace, monospace" fill="#ffffff">h D s j q K m P</text>
+        <text x="278" y="88" font-size="11" fill="#475569">len = 8</text>
+        <rect x="28" y="106" width="240" height="24" rx="5" fill="#2563eb" />
+        <text x="40" y="122" font-size="12" font-family="ui-monospace, monospace" fill="#ffffff">a Z 9 k L 2 x Q</text>
+        <text x="278" y="122" font-size="11" fill="#475569">len = 8</text>
+        <rect x="28" y="140" width="240" height="24" rx="5" fill="#2563eb" />
+        <text x="40" y="156" font-size="12" font-family="ui-monospace, monospace" fill="#ffffff">r T y U i O p A</text>
+        <text x="278" y="156" font-size="11" fill="#475569">len = 8</text>
+        <line x1="268" y1="66" x2="268" y2="174" stroke="#94a3b8" stroke-dasharray="4 3" />
+        <text x="268" y="190" text-anchor="middle" font-size="11" fill="#475569">max_word_size = 8</text>
+
+        <!-- Right panel: Variable -->
+        <rect x="395" y="10" width="355" height="195" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+        <text x="413" y="38" font-size="14" font-weight="700" fill="#0f172a">constant_word_size = False</text>
+        <text x="413" y="56" font-size="12" fill="#475569">Length varies randomly between 1 and max_word_size</text>
+        <rect x="413" y="72" width="90" height="24" rx="5" fill="#0ea5e9" />
+        <text x="425" y="88" font-size="12" font-family="ui-monospace, monospace" fill="#ffffff">g W 4</text>
+        <text x="513" y="88" font-size="11" fill="#475569">len = 3</text>
+        <rect x="413" y="106" width="210" height="24" rx="5" fill="#0ea5e9" />
+        <text x="425" y="122" font-size="12" font-family="ui-monospace, monospace" fill="#ffffff">k L s d f Y w</text>
+        <text x="633" y="122" font-size="11" fill="#475569">len = 7</text>
+        <rect x="413" y="140" width="150" height="24" rx="5" fill="#0ea5e9" />
+        <text x="425" y="156" font-size="12" font-family="ui-monospace, monospace" fill="#ffffff">q Y t 8 m</text>
+        <text x="573" y="156" font-size="11" fill="#475569">len = 5</text>
+        <line x1="653" y1="66" x2="653" y2="174" stroke="#94a3b8" stroke-dasharray="4 3" />
+        <text x="653" y="190" text-anchor="middle" font-size="11" fill="#475569">max_word_size = 8</text>
+      </svg>
+      <figcaption>
+        Visual comparison of fixed-length vs. variable-length word generation for <code>max_word_size=8</code>.
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- Python API -->
+  <section id="python-api">
+    <h2>Python API Reference</h2>
+
+    <h3>Constructor: <code>RandomWord(...)</code></h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Argument</th>
+          <th>Type</th>
+          <th>Default</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>max_word_size</code></td>
+          <td><code>int</code></td>
+          <td><code>10</code></td>
+          <td>Maximum length of each randomly generated word (must be <code>&gt;= 1</code>).</td>
+        </tr>
+        <tr>
+          <td><code>constant_word_size</code></td>
+          <td><code>bool</code></td>
+          <td><code>True</code></td>
+          <td>If <code>True</code>, every word has length <code>max_word_size</code>; if <code>False</code>, length is chosen randomly between <code>1</code> and <code>max_word_size</code>.</td>
+        </tr>
+        <tr>
+          <td><code>include_digits</code></td>
+          <td><code>bool</code></td>
+          <td><code>False</code></td>
+          <td>Whether to include digits (<code>0–9</code>) in generated words.</td>
+        </tr>
+        <tr>
+          <td><code>special_chars</code></td>
+          <td><code>str</code></td>
+          <td><code>r"@_!#$%^&amp;*()&lt;&gt;?/\|}{~:`"</code></td>
+          <td>String of special characters to draw from when <code>include_special_chars=True</code> (alphanumeric characters are ignored).</td>
+        </tr>
+        <tr>
+          <td><code>include_special_chars</code></td>
+          <td><code>bool</code></td>
+          <td><code>False</code></td>
+          <td>Whether to include characters from <code>special_chars</code> in generated words.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Methods</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Arguments</th>
+          <th>Returns</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>.generate()</code></td>
+          <td>None</td>
+          <td><code>str</code></td>
+          <td>Returns a single randomly generated word.</td>
+        </tr>
+        <tr>
+          <td><code>.getList(num_of_words=5)</code></td>
+          <td><code>num_of_words: int = 5</code></td>
+          <td><code>list[str]</code></td>
+          <td>Returns a list of <code>num_of_words</code> randomly generated words (or <code>None</code> if <code>&lt; 1</code>).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>1. Constant Word Size</h3>
+    <div class="code-wrap">
+      <button class="copy-btn">Copy</button>
+      <pre><code>from RandomWordGenerator import RandomWord
+
+rw = RandomWord(max_word_size=5)
+print(rw.generate())
+# e.g. 'hDsjq'</code></pre>
+    </div>
+
+    <h3>2. Variable Word Size</h3>
+    <div class="code-wrap">
+      <button class="copy-btn">Copy</button>
+      <pre><code>from RandomWordGenerator import RandomWord
+
+rw = RandomWord(max_word_size=5, constant_word_size=False)
+print(rw.generate())
+# e.g. 'gW'</code></pre>
+    </div>
+
+    <h3>3. Include Digits &amp; Special Characters</h3>
+    <div class="code-wrap">
+      <button class="copy-btn">Copy</button>
+      <pre><code>from RandomWordGenerator import RandomWord
+
+rw = RandomWord(
+    max_word_size=8,
+    constant_word_size=True,
+    include_digits=True,
+    special_chars=r"@#$%.*",
+    include_special_chars=True,
+)
+print(rw.generate())
+# e.g. 'g8sD$2*k'</code></pre>
+    </div>
+
+    <h3>4. Generate a List of Random Words</h3>
+    <div class="code-wrap">
+      <button class="copy-btn">Copy</button>
+      <pre><code>from RandomWordGenerator import RandomWord
+
+rw = RandomWord(max_word_size=5, constant_word_size=False)
+print(rw.getList(num_of_words=5))
+# e.g. ['aDjse', 'qYt', 'kLsdf', 'yW', 'kLljs']</code></pre>
+    </div>
+  </section>
+
+  <!-- Use Cases -->
+  <section id="use-cases">
+    <h2>Applications &amp; Use Cases</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Text Noise Injection</h3>
+        <p>Add controllable random noise to text corpora to test model robustness against out-of-vocabulary tokens.</p>
+      </div>
+      <div class="card">
+        <h3>Text Data Augmentation</h3>
+        <p>Augment NLP and Named Entity Recognition (NER) training datasets with synthetic random tokens.</p>
+      </div>
+      <div class="card">
+        <h3>Random Tokens &amp; Codes</h3>
+        <p>Generate fixed-length random strings for quick test fixtures, sample IDs, or mock authorization codes.</p>
+      </div>
+      <div class="card">
+        <h3>Password Suggestions</h3>
+        <p>Combine letters, digits, and custom special characters to prototype automatic password suggestions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Citation -->
+  <section id="citation">
+    <h2>Citation</h2>
+    <p>If you use Random-Word-Generator in your research or NLP pipeline, please cite:</p>
+    <div class="code-wrap">
+      <button class="copy-btn">Copy</button>
+      <pre><code>@software{abhishek_c_salian_2020_4384164,
+  author       = {Abhishek C. Salian},
+  title        = {AbhishekSalian/Random-Word-Generator v1.0.0},
+  month        = dec,
+  year         = 2020,
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.4384164},
+  url          = {https://doi.org/10.5281/zenodo.4384164}
+}</code></pre>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>
+    Created by <strong>Abhishek C. Salian</strong> ·
+    <a href="https://github.com/AbhishekSalian/Random-Word-Generator" target="_blank" rel="noopener">GitHub</a> ·
+    <a href="https://pypi.org/project/Random-Word-Generator/" target="_blank" rel="noopener">PyPI</a> ·
+    <a href="https://www.linkedin.com/in/abhishek-c-salian/" target="_blank" rel="noopener">LinkedIn</a> ·
+    <a href="https://www.twitter.com/@ACSalian" target="_blank" rel="noopener">Twitter</a>
+  </p>
+</footer>
+
+<script>
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const text = btn.dataset.copy || btn.parentElement.querySelector("pre")?.innerText || "";
+      navigator.clipboard.writeText(text.trim()).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => (btn.textContent = prev), 1500);
+      });
+    });
+  });
+
+  // Interactive Playground matching RandomWordGenerator.py logic
+  (function () {
+    const sizeEl = document.getElementById("pg-size");
+    const countEl = document.getElementById("pg-count");
+    const specialEl = document.getElementById("pg-special");
+    const constEl = document.getElementById("pg-const");
+    const digitsEl = document.getElementById("pg-digits");
+    const incSpecialEl = document.getElementById("pg-inc-special");
+    const outputEl = document.getElementById("pg-output");
+    const poolBarEl = document.getElementById("pg-pool-bar");
+    const pyCodeEl = document.getElementById("pg-python-code");
+    const runBtn = document.getElementById("pg-run");
+    const copyBtn = document.getElementById("pg-copy");
+    const presetBtns = document.querySelectorAll(".preset-btn");
+
+    const noiseInputEl = document.getElementById("noise-input");
+    const noiseCountEl = document.getElementById("noise-count");
+    const noiseCountValEl = document.getElementById("noise-count-val");
+    const noiseRunBtn = document.getElementById("noise-run");
+    const noisePreviewEl = document.getElementById("noise-preview");
+
+    const PRESETS = {
+      basic:     { size: 10, count: 5, constSize: true,  digits: false, incSpecial: false, special: "@_!#$%^&*()<>?/\\|}{~:`" },
+      variable:  { size: 7,  count: 8, constSize: false, digits: false, incSpecial: false, special: "@_!#$%^&*()<>?/\\|}{~:`" },
+      tokens:    { size: 16, count: 4, constSize: true,  digits: true,  incSpecial: false, special: "@_!#$%^&*()<>?/\\|}{~:`" },
+      passwords: { size: 14, count: 4, constSize: true,  digits: true,  incSpecial: true,  special: "@#$%!*&?" },
+    };
+
+    let lastWords = [];
+
+    function buildAlphabet() {
+      let alphabet = "aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZ";
+      let specialCount = 0;
+      if (digitsEl.checked) {
+        alphabet += "0123456789";
+      }
+      if (incSpecialEl.checked) {
+        const cleaned = (specialEl.value || "").replace(/[A-Za-z0-9]/g, "");
+        const unique = Array.from(new Set(cleaned.split("")));
+        specialCount = unique.length;
+        alphabet += unique.join("");
+      }
+      return { alphabet, specialCount };
+    }
+
+    function makeWord(alphabet, maxSize, constantSize) {
+      const len = constantSize ? maxSize : Math.floor(Math.random() * maxSize) + 1;
+      let word = "";
+      for (let j = 0; j < len; j++) {
+        word += alphabet[Math.floor(Math.random() * alphabet.length)];
+      }
+      return word;
+    }
+
+    function updatePythonSnippet(maxSize, count) {
+      const lines = [
+        "from RandomWordGenerator import RandomWord",
+        "",
+        "rw = RandomWord(",
+        `    max_word_size=${maxSize},`,
+        `    constant_word_size=${constEl.checked ? "True" : "False"},`,
+      ];
+      if (digitsEl.checked) lines.push("    include_digits=True,");
+      if (incSpecialEl.checked) {
+        const escaped = (specialEl.value || "").replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+        lines.push(`    special_chars=r"${escaped}",`);
+        lines.push("    include_special_chars=True,");
+      }
+      lines.push(")");
+      lines.push(count === 1 ? "print(rw.generate())" : `print(rw.getList(num_of_words=${count}))`);
+      pyCodeEl.textContent = lines.join("\n");
+    }
+
+    function generateWords() {
+      const maxSize = Math.max(1, Math.min(64, parseInt(sizeEl.value, 10) || 10));
+      const count = Math.max(1, Math.min(30, parseInt(countEl.value, 10) || 5));
+      const { alphabet, specialCount } = buildAlphabet();
+
+      poolBarEl.innerHTML =
+        `<strong>Active character pool (${alphabet.length} chars):</strong> ` +
+        `<span class="pool-chip letters">52 letters (a–z, A–Z)</span>` +
+        (digitsEl.checked ? `<span class="pool-chip digits">+10 digits (0–9)</span>` : "") +
+        (incSpecialEl.checked ? `<span class="pool-chip special">+${specialCount} special chars</span>` : "");
+
+      lastWords = [];
+      for (let i = 0; i < count; i++) {
+        lastWords.push(makeWord(alphabet, maxSize, constEl.checked));
+      }
+
+      outputEl.innerHTML = "";
+      lastWords.forEach((w) => {
+        const span = document.createElement("span");
+        span.className = "pg-token";
+        span.title = "Click to copy";
+        span.textContent = w;
+        span.addEventListener("click", () => {
+          navigator.clipboard.writeText(w).then(() => {
+            const orig = span.textContent;
+            span.textContent = "Copied!";
+            setTimeout(() => (span.textContent = orig), 900);
+          });
+        });
+        outputEl.appendChild(span);
+      });
+
+      updatePythonSnippet(maxSize, count);
+      injectNoise();
+    }
+
+    function injectNoise() {
+      const maxSize = Math.max(1, Math.min(64, parseInt(sizeEl.value, 10) || 10));
+      const { alphabet } = buildAlphabet();
+      const baseWords = (noiseInputEl.value || "").trim().split(/\s+/).filter(Boolean);
+      const n = parseInt(noiseCountEl.value, 10) || 2;
+      noiseCountValEl.textContent = String(n);
+
+      const tokens = baseWords.map((t) => ({ text: t, noise: false }));
+      for (let i = 0; i < n; i++) {
+        const pos = Math.floor(Math.random() * (tokens.length + 1));
+        tokens.splice(pos, 0, { text: makeWord(alphabet, Math.min(maxSize, 8), constEl.checked), noise: true });
+      }
+
+      noisePreviewEl.innerHTML = "";
+      tokens.forEach((tok, idx) => {
+        if (idx > 0) noisePreviewEl.appendChild(document.createTextNode(" "));
+        if (tok.noise) {
+          const span = document.createElement("span");
+          span.className = "noise-word";
+          span.textContent = tok.text;
+          noisePreviewEl.appendChild(span);
+        } else {
+          noisePreviewEl.appendChild(document.createTextNode(tok.text));
+        }
+      });
+    }
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        presetBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        sizeEl.value = p.size;
+        countEl.value = p.count;
+        constEl.checked = p.constSize;
+        digitsEl.checked = p.digits;
+        incSpecialEl.checked = p.incSpecial;
+        specialEl.value = p.special;
+        generateWords();
+      });
+    });
+
+    runBtn.addEventListener("click", generateWords);
+    [sizeEl, countEl, specialEl, constEl, digitsEl, incSpecialEl].forEach((el) => {
+      el.addEventListener("change", generateWords);
+    });
+
+    noiseRunBtn.addEventListener("click", injectNoise);
+    noiseCountEl.addEventListener("input", injectNoise);
+    noiseInputEl.addEventListener("input", injectNoise);
+
+    copyBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText(JSON.stringify(lastWords)).then(() => {
+        const prev = copyBtn.textContent;
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => (copyBtn.textContent = prev), 1500);
+      });
+    });
+
+    generateWords();
+  })();
+</script>
+
+</body>
+</html>
