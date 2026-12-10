@@ -478,20 +478,50 @@
       grid-column: span 2;
     }
 
+    .nav-toggle {
+      display: none;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.35rem 0.6rem;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .nav-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
     /* Mobile responsiveness */
     @media (max-width: 768px) {
       .nav-inner {
-        flex-direction: column;
-        align-items: flex-start;
+        flex-wrap: wrap;
         padding: 0.75rem 1rem;
-        gap: 0.55rem;
+        gap: 0.5rem;
+      }
+      .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
       }
       nav {
+        display: none;
         width: 100%;
-        gap: 0.65rem 1rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
+        padding-top: 0.6rem;
+        margin-top: 0.25rem;
+        border-top: 1px solid var(--border);
+      }
+      nav.open {
+        display: flex;
       }
       nav a {
-        font-size: 0.86rem;
+        font-size: 0.94rem;
+        padding: 0.45rem 0.25rem;
       }
       main {
         padding: 0 1rem 3rem;
@@ -585,7 +615,8 @@
 <header>
   <div class="nav-inner">
     <a class="brand" href="#">Random-Word-Generator <span>v1.4.0</span></a>
-    <nav>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
+    <nav id="site-nav">
       <a href="#features">Features</a>
       <a href="#playground">Playground</a>
       <a href="#how-it-works">How It Works</a>
@@ -1091,6 +1122,25 @@ next_word = next(gen)</code></pre>
 </footer>
 
 <script>
+  // Mobile hamburger menu
+  (function () {
+    const toggle = document.getElementById("nav-toggle");
+    const nav = document.getElementById("site-nav");
+    if (!toggle || !nav) return;
+    toggle.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(isOpen));
+      toggle.innerHTML = isOpen ? "&#10005;" : "&#9776;";
+    });
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.innerHTML = "&#9776;";
+      });
+    });
+  })();
+
   document.querySelectorAll(".copy-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const text = btn.dataset.copy || btn.parentElement.querySelector("pre")?.innerText || "";
