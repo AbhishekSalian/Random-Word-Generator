@@ -464,6 +464,110 @@
       font-weight: 600;
     }
 
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 1rem 0 1.25rem;
+    }
+    .table-wrap table {
+      margin: 0;
+      min-width: 520px;
+    }
+    .pg-field-wide {
+      grid-column: span 2;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0.75rem 1rem;
+        gap: 0.55rem;
+      }
+      nav {
+        width: 100%;
+        gap: 0.65rem 1rem;
+      }
+      nav a {
+        font-size: 0.86rem;
+      }
+      main {
+        padding: 0 1rem 3rem;
+      }
+      section {
+        padding: 2.25rem 0;
+      }
+      .hero {
+        padding: 2.25rem 0 2rem;
+      }
+      .hero img.logo {
+        max-width: 280px;
+      }
+      .hero p.lead {
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        overflow-x: clip;
+      }
+      h2 {
+        font-size: 1.35rem;
+      }
+      .install-box {
+        max-width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0.65rem 0.85rem;
+        font-size: 0.84rem;
+        gap: 0.5rem;
+      }
+      .install-box span {
+        word-break: break-all;
+      }
+      .cta-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .cta-row .btn {
+        text-align: center;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .playground {
+        padding: 1rem;
+      }
+      .pg-controls {
+        grid-template-columns: 1fr;
+      }
+      .pg-field-wide {
+        grid-column: auto;
+      }
+      .pg-checks {
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+      .pg-actions .btn {
+        flex: 1 1 140px;
+        text-align: center;
+      }
+      .figure {
+        padding: 0.85rem;
+      }
+      pre {
+        padding: 0.85rem 0.95rem;
+        font-size: 0.82rem;
+      }
+      th, td {
+        padding: 0.55rem 0.65rem;
+        font-size: 0.86rem;
+      }
+    }
+
     footer {
       border-top: 1px solid var(--border);
       background: var(--bg-alt);
@@ -635,7 +739,7 @@
     </p>
     <div class="playground">
       <div class="pg-controls">
-        <label class="pg-field" style="grid-column: span 2;">
+        <label class="pg-field pg-field-wide">
           <span>Input sentence</span>
           <input id="noise-input" type="text" value="The quick brown fox jumps over the lazy dog" />
         </label>
@@ -719,7 +823,7 @@
     <h2>Python API Reference</h2>
 
     <h3>Constructor: <code>RandomWord(...)</code></h3>
-    <table>
+    <div class="table-wrap"><table>
       <thead>
         <tr>
           <th>Argument</th>
@@ -760,10 +864,10 @@
           <td>Whether to include characters from <code>special_chars</code> in generated words.</td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
 
     <h3>Methods</h3>
-    <table>
+    <div class="table-wrap"><table>
       <thead>
         <tr>
           <th>Method</th>
@@ -792,7 +896,7 @@
           <td>Lazily yields random words with <code>O(1)</code> memory (<code>None</code> for an infinite stream).</td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
 
     <h3>1. Constant Word Size</h3>
     <div class="code-wrap">
@@ -865,7 +969,7 @@ print(rw.getList(num_of_words=5))
     </div>
 
     <h3>Batch Generation (<code>getList</code>)</h3>
-    <table>
+    <div class="table-wrap"><table>
       <thead>
         <tr>
           <th>Words (<code>num_of_words</code>)</th>
@@ -883,7 +987,7 @@ print(rw.getList(num_of_words=5))
         <tr><td><code>100,000</code></td><td><code>size=10</code>, variable</td><td><code>248.59 ms</code></td><td><code>~402,000 words/s</code></td><td><code>4.79 MB</code></td></tr>
         <tr><td><code>100,000</code></td><td><code>size=10</code>, digits + special</td><td><code>322.78 ms</code></td><td><code>~310,000 words/s</code></td><td><code>5.63 MB</code></td></tr>
       </tbody>
-    </table>
+    </table></div>
 
     <h3>Streaming at Scale (O(1) Memory)</h3>
     <p>
